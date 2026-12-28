@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Consultant directory: today and after the five changes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="after">
+<a class="skip" href="#main">Skip to the directory</a>
+<div class="demo-bar">
+  <div class="demo-in">
+    <p><strong>Browser copy for PACE.</strong> Every consultant here is invented. It runs only in your browser and is not connected to your site.</p>
+    <fieldset class="switch">
+      <legend class="sr">Which version to show</legend>
+      <label><input type="radio" name="mode" value="today"><span>Today</span></label>
+      <label><input type="radio" name="mode" value="after" checked><span>After the changes</span></label>
+    </fieldset>
+  </div>
+</div>
+<header class="header">
+  <p class="site-title">Nonprofit Consultant Directory</p>
+  <nav aria-label="Pages of this copy">
+    <button type="button" data-go="search" aria-current="page">Browse consultants</button>
+    <button type="button" data-go="edit">Edit a profile</button>
+    <button type="button" data-go="profile">Public profile</button>
+    <button type="button" data-go="notes">The five tasks</button>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+
+<!-- One wrapper, no fixed IDs that matter to the styles, same class names as the present page where it has them. -->
+<section class="ccm-block-consultant-directory view" data-view="search" aria-labelledby="h-search">
+  <aside class="section-aside">
+    <button type="button" class="link-filter" aria-expanded="false" aria-controls="filters">Filter</button>
+    <div id="filters" class="filters">
+      <form class="search search-small" role="search">
+        <label for="kw"><strong>Narrow Search</strong></label>
+        <div class="kw"><input type="search" id="kw" name="keyword" class="search-field" placeholder="add keyword" autocomplete="off"><button type="submit" class="search-btn">Search</button></div>
+        <p class="hint after-only">Finds names, firms, profile texts, regions, languages and areas of expertise.</p>
+        <p class="hint today-only">This box stops at 20 characters.</p>
+      </form>
+      <h2>Add/Remove Areas of Expertise</h2>
+      <div class="list-expandable" id="f-cat"></div>
+      <h2>Region Served</h2>
+      <div class="list-expandable" id="f-reg"></div>
+      <h2>Consultant Details</h2>
+      <div class="list-expandable" id="f-det"></div>
+    </div>
+  </aside>
+  <div class="section-content">
+    <h1 id="h-search" tabindex="-1" class="sr">Browse consultants</h1>
+    <div class="try">
+      <p>Compare the two ways to the same people:</p>
+      <button type="button" id="try-box">Tick the box “Strategic planning”</button>
+      <button type="button" id="try-word">Type “Strategic Planning”</button>
+    </div>
+    <div class="section-head">
+      <p id="count" role="status" aria-live="polite"></p>
+      <button type="button" class="link-reset">Reset Criteria</button>
+      <label class="sort">Sort by <select id="sort"></select></label>
+    </div>
+    <p id="order" class="order"></p>
+    <table class="table-results">
+      <caption class="sr">Consultants</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Firm</th><th scope="col">Region served</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button type="button" id="more" class="btn">Show all</button>
+  </div>
+</section>
+
+<section class="view page" data-view="edit" aria-labelledby="h-edit" hidden>
+  <h1 id="h-edit" tabindex="-1">Edit your profile</h1>
+  <p class="today-only note">Today, as your post describes it. The form does not say what becomes public.</p>
+  <p class="after-only note">Address and references start hidden, and the form says who sees them.</p>
+  <form id="form">
+    <div class="two">
+      <p><label for="e-name">Name</label><input id="e-name" readonly><small class="after-only">Public</small></p>
+      <p><label for="e-firm">Firm</label><input id="e-firm" required><small class="after-only">Public</small></p>
+    </div>
+    <fieldset><legend>Mailing address</legend>
+      <p><label for="e-addr">Street, city, ZIP</label><input id="e-addr"><small class="after-only" id="see-addr"></small></p>
+      <p class="check after-only"><input type="checkbox" id="e-addr-show" aria-describedby="see-addr"><label for="e-addr-show">Show my mailing address on my public profile</label></p>
+    </fieldset>
+    <fieldset><legend>Areas of expertise: Communications / Marketing</legend><div class="checks" id="e-cat"></div></fieldset>
+    <fieldset><legend>Ethnicity</legend><div class="checks" id="e-eth"></div>
+      <p class="after-only" id="e-eth-o"><label for="e-eth-t">Please specify (optional)</label><input id="e-eth-t"></p></fieldset>
+    <fieldset><legend>Languages spoken</legend><div class="checks" id="e-lang"></div>
+      <p class="after-only" id="e-lang-o"><label for="e-lang-t">Please specify (optional)</label><input id="e-lang-t"></p></fieldset>
+    <fieldset><legend>Reference</legend>
+      <p class="after-only disclose">If you switch references on, the name and organization below appear on your public profile. Phone and email never do. Only the directory office sees them.</p>
+      <div class="two">
+        <p><label for="e-rn">Reference name</label><input id="e-rn"></p>
+        <p><label for="e-ro">Organization</label><input id="e-ro"></p>
+        <p><label for="e-rp">Phone</label><input id="e-rp" type="tel"><small class="after-only">Directory office only</small></p>
+        <p><label for="e-re">Email</label><input id="e-re" type="email"><small class="after-only">Directory office only</small></p>
+      </div>
+      <p class="check after-only"><input type="checkbox" id="e-ref-show"><label for="e-ref-show">Show references on my public profile</label></p>
+    </fieldset>
+    <button type="submit" class="btn">Save and see the public profile</button>
+  </form>
+</section>
+
+<section class="view page" data-view="profile" aria-labelledby="h-prof" hidden>
+  <h1 id="h-prof" tabindex="-1"></h1>
+  <p class="today-only note">Today, as your post describes it: address and reference contacts are public.</p>
+  <div id="prof"></div>
+  <p><button type="button" class="btn" data-go="edit" id="prof-edit">Edit this profile</button> <button type="button" class="btn quiet" data-go="search">Back to the list</button></p>
+</section>
+
+<section class="view page" data-view="notes" aria-labelledby="h-notes" hidden>
+  <h1 id="h-notes" tabindex="-1">The five tasks</h1>
+  <ol class="tasks">
+    <li><h2>Mailing address</h2><p>Shown here. Each consultant decides, and hidden is the start. The office always sees it.</p></li>
+    <li><h2>New options</h2><p>Shown here. Graphic Design, Storytelling and “Other” with a text field appear in the form, in the filter and in the keyword search. On your site the “Other” boxes are already in the filter, the text field is new.</p></li>
+    <li><h2>Same result for box and keyword</h2><p>Shown here with 125 invented profiles, set up to repeat your numbers: 45 by box and 17 by keyword. After the change both give 45, and the line above the list says how it is really sorted.</p></li>
+    <li><h2>Password emails</h2><p><strong>Not shown here.</strong> This needs your real mail settings and a test reset on your site.</p></li>
+    <li><h2>References</h2><p>Shown here. Hidden until the consultant switches them on. Phone and email are never public.</p></li>
+  </ol>
+  <h2>Two more things seen on your search page on December 28, 2026</h2>
+  <ol>
+    <li>The “Region Served” column shows only commas. 101 of 125 rows had commas, no row had a region name.</li>
+    <li>The keyword box takes 20 characters. 51 of your 94 expertise names are longer, so nobody can type them in full.</li>
+  </ol>
+  <h2>What this copy is</h2>
+  <p>A working model in plain HTML and JavaScript, for looking and testing. It does not run on Concrete CMS and your site was not changed. The list uses class names from your present page, so it can be moved into a block template. The client size filter, contact icons, export and print are left out.</p>
+  <p>Made by Muhammad Khan. The code was written with an AI assistant.</p>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
